@@ -1,0 +1,323 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm mb-4">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="#">
+      <i class="bi bi-heart-pulse-fill me-2 fs-4"></i>
+      <span class="fw-semibold">Clinical Visit Assistant</span>
+      <span class="badge bg-light text-primary ms-2 fs-7 fw-normal">EHR Note Entry POC</span>
+    </a>
+  </div>
+</nav>
+
+<div class="container pb-5">
+  <div class="row">
+    <!-- Main Form Column -->
+    <div class="col-lg-8 mb-4">
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-white py-3">
+          <h4 class="card-title mb-0 text-primary fw-bold">
+            <i class="bi bi-file-earmark-medical me-2"></i>New Patient Visit Record
+          </h4>
+          <p class="text-muted small mb-0">Enter the structured visit information captured during the patient encounter.</p>
+        </div>
+        <div class="card-body p-4">
+          <form [formGroup]="visitForm" (ngSubmit)="onSubmit()" novalidate>
+            
+            <!-- SECTION 1: DEMOGRAPHICS -->
+            <div class="mb-4">
+              <h5 class="text-secondary border-bottom pb-2 mb-3">
+                <i class="bi bi-person-fill me-2"></i>1. Patient Demographics
+              </h5>
+              <div class="row g-3">
+                <div class="col-md-5">
+                  <label for="patientName" class="form-label">Patient Name</label>
+                  <input 
+                    type="text" 
+                    id="patientName" 
+                    formControlName="patientName" 
+                    class="form-control" 
+                    [ngClass]="{'is-invalid': visitForm.get('patientName')?.touched && visitForm.get('patientName')?.invalid}"
+                    placeholder="Jane Doe">
+                  <div class="invalid-feedback">Patient Name is required.</div>
+                </div>
+                <div class="col-md-4">
+                  <label for="dob" class="form-label">Date of Birth</label>
+                  <input 
+                    type="date" 
+                    id="dob" 
+                    formControlName="dob" 
+                    class="form-control" 
+                    [ngClass]="{'is-invalid': visitForm.get('dob')?.touched && visitForm.get('dob')?.invalid}">
+                  <div class="invalid-feedback">Valid Date of Birth is required.</div>
+                </div>
+                <div class="col-md-3">
+                  <label for="gender" class="form-label">Gender</label>
+                  <select 
+                    id="gender" 
+                    formControlName="gender" 
+                    class="form-select" 
+                    [ngClass]="{'is-invalid': visitForm.get('gender')?.touched && visitForm.get('gender')?.invalid}">
+                    <option value="" disabled selected>Select...</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <div class="invalid-feedback">Gender is required.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SECTION 2: VISIT DETAILS -->
+            <div class="mb-4">
+              <h5 class="text-secondary border-bottom pb-2 mb-3">
+                <i class="bi bi-calendar-event-fill me-2"></i>2. Visit Details
+              </h5>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="visitDate" class="form-label">Visit Date</label>
+                  <input 
+                    type="date" 
+                    id="visitDate" 
+                    formControlName="visitDate" 
+                    class="form-control" 
+                    [ngClass]="{'is-invalid': visitForm.get('visitDate')?.touched && visitForm.get('visitDate')?.invalid}">
+                  <div class="invalid-feedback">Visit Date is required.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="providerName" class="form-label">Provider (Doctor)</label>
+                  <input 
+                    type="text" 
+                    id="providerName" 
+                    formControlName="providerName" 
+                    class="form-control" 
+                    [ngClass]="{'is-invalid': visitForm.get('providerName')?.touched && visitForm.get('providerName')?.invalid}"
+                    placeholder="Dr. Gregory House">
+                  <div class="invalid-feedback">Provider Name is required.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SECTION 3: VITAL SIGNS -->
+            <div class="mb-4">
+              <h5 class="text-secondary border-bottom pb-2 mb-3">
+                <i class="bi bi-activity me-2"></i>3. Vital Signs
+              </h5>
+              <div class="vitals-group">
+                <div class="row g-3">
+                  <div class="col-md-4">
+                    <label for="bpSystolic" class="form-label">BP Systolic (mmHg)</label>
+                    <input 
+                      type="number" 
+                      id="bpSystolic" 
+                      formControlName="bpSystolic" 
+                      class="form-control" 
+                      [ngClass]="{'is-invalid': visitForm.get('bpSystolic')?.touched && visitForm.get('bpSystolic')?.invalid}"
+                      placeholder="120">
+                    <div class="invalid-feedback">Required (50-250)</div>
+                  </div>
+                  <div class="col-md-4">
+                    <label for="bpDiastolic" class="form-label">BP Diastolic (mmHg)</label>
+                    <input 
+                      type="number" 
+                      id="bpDiastolic" 
+                      formControlName="bpDiastolic" 
+                      class="form-control" 
+                      [ngClass]="{'is-invalid': visitForm.get('bpDiastolic')?.touched && visitForm.get('bpDiastolic')?.invalid}"
+                      placeholder="80">
+                    <div class="invalid-feedback">Required (30-150)</div>
+                  </div>
+                  <div class="col-md-4">
+                    <label for="heartRate" class="form-label">Heart Rate (bpm)</label>
+                    <input 
+                      type="number" 
+                      id="heartRate" 
+                      formControlName="heartRate" 
+                      class="form-control" 
+                      [ngClass]="{'is-invalid': visitForm.get('heartRate')?.touched && visitForm.get('heartRate')?.invalid}"
+                      placeholder="72">
+                    <div class="invalid-feedback">Required (30-220)</div>
+                  </div>
+                  <div class="col-md-4">
+                    <label for="temperature" class="form-label">Temp (°F)</label>
+                    <input 
+                      type="number" 
+                      step="0.1"
+                      id="temperature" 
+                      formControlName="temperature" 
+                      class="form-control" 
+                      [ngClass]="{'is-invalid': visitForm.get('temperature')?.touched && visitForm.get('temperature')?.invalid}"
+                      placeholder="98.6">
+                    <div class="invalid-feedback">Required (90-110)</div>
+                  </div>
+                  <div class="col-md-4">
+                    <label for="respiratoryRate" class="form-label">Resp Rate (bpm)</label>
+                    <input 
+                      type="number" 
+                      id="respiratoryRate" 
+                      formControlName="respiratoryRate" 
+                      class="form-control" 
+                      [ngClass]="{'is-invalid': visitForm.get('respiratoryRate')?.touched && visitForm.get('respiratoryRate')?.invalid}"
+                      placeholder="16">
+                    <div class="invalid-feedback">Required (5-60)</div>
+                  </div>
+                  <div class="col-md-4">
+                    <label for="spo2" class="form-label">SpO2 (%)</label>
+                    <input 
+                      type="number" 
+                      id="spo2" 
+                      formControlName="spo2" 
+                      class="form-control" 
+                      [ngClass]="{'is-invalid': visitForm.get('spo2')?.touched && visitForm.get('spo2')?.invalid}"
+                      placeholder="98">
+                    <div class="invalid-feedback">Required (50-100)</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SECTION 4: SOAP CLINICAL NOTES -->
+            <div class="mb-4">
+              <h5 class="text-secondary border-bottom pb-2 mb-3">
+                <i class="bi bi-file-earmark-text-fill me-2"></i>4. Clinical SOAP Notes
+              </h5>
+              
+              <div class="mb-3">
+                <label for="chiefComplaint" class="form-label">Chief Complaint</label>
+                <input 
+                  type="text" 
+                  id="chiefComplaint" 
+                  formControlName="chiefComplaint" 
+                  class="form-control" 
+                  [ngClass]="{'is-invalid': visitForm.get('chiefComplaint')?.touched && visitForm.get('chiefComplaint')?.invalid}"
+                  placeholder="Primary reason for patient visit (e.g. Hypertension management check-up)">
+                <div class="invalid-feedback">Chief Complaint is required.</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="subjective" class="form-label">Subjective (S) - History of Present Illness & Symptoms</label>
+                <textarea 
+                  id="subjective" 
+                  formControlName="subjective" 
+                  rows="3" 
+                  class="form-control" 
+                  [ngClass]="{'is-invalid': visitForm.get('subjective')?.touched && visitForm.get('subjective')?.invalid}"
+                  placeholder="Patient reports occasional mild headaches. No chest pain, dyspnea, or palpitations. Compliance with current medications is good..."></textarea>
+                <div class="invalid-feedback">Subjective narrative is required.</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="objective" class="form-label">Objective (O) - Physical Exam & Diagnostic Observations</label>
+                <textarea 
+                  id="objective" 
+                  formControlName="objective" 
+                  rows="3" 
+                  class="form-control" 
+                  [ngClass]="{'is-invalid': visitForm.get('objective')?.touched && visitForm.get('objective')?.invalid}"
+                  placeholder="Well-nourished, well-developed male/female in no acute distress. Lungs clear to auscultation bilaterally. Heart rate and rhythm regular..."></textarea>
+                <div class="invalid-feedback">Objective narrative is required.</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="assessment" class="form-label">Assessment (A) - Clinical Assessment & Diagnosis</label>
+                <textarea 
+                  id="assessment" 
+                  formControlName="assessment" 
+                  rows="2" 
+                  class="form-control" 
+                  [ngClass]="{'is-invalid': visitForm.get('assessment')?.touched && visitForm.get('assessment')?.invalid}"
+                  placeholder="Essential hypertension, stable. Well controlled on current medical therapy. Elevated body mass index..."></textarea>
+                <div class="invalid-feedback">Assessment/Diagnosis is required.</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="plan" class="form-label">Plan (P) - Treatment, Medications & Follow-up</label>
+                <textarea 
+                  id="plan" 
+                  formControlName="plan" 
+                  rows="3" 
+                  class="form-control" 
+                  [ngClass]="{'is-invalid': visitForm.get('plan')?.touched && visitForm.get('plan')?.invalid}"
+                  placeholder="Continue Lisinopril 10mg PO daily. Counsel patient on diet and regular aerobic exercise. Follow-up in clinic in 6 months..."></textarea>
+                <div class="invalid-feedback">Treatment plan is required.</div>
+              </div>
+            </div>
+
+            <!-- Form Action Buttons -->
+            <div class="d-flex justify-content-between border-top pt-4">
+              <button type="button" class="btn btn-outline-secondary px-4 py-2" (click)="resetForm()">
+                <i class="bi bi-arrow-counterclockwise me-2"></i>Clear Form
+              </button>
+              <button type="submit" id="submitBtn" class="btn btn-primary px-5 py-2 fw-semibold shadow-sm">
+                <i class="bi bi-cloud-upload me-2"></i>Submit Patient Record
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar / Submitted Info Column -->
+    <div class="col-lg-4">
+      <div class="card shadow-sm border-0 sticky-top" style="top: 2rem; z-index: 10;">
+        <div class="card-header bg-light py-3 border-bottom">
+          <h5 class="mb-0 text-dark fw-bold">
+            <i class="bi bi-robot me-2 text-primary"></i>Auto-Entry Dashboard
+          </h5>
+        </div>
+        <div class="card-body">
+          <div *ngIf="!showSuccess" class="text-center py-4">
+            <i class="bi bi-info-circle text-muted fs-1 mb-3 d-block"></i>
+            <h6>Awaiting Form Entry</h6>
+            <p class="text-muted small mb-0 px-3">
+              The form is ready to receive structured clinic data. Use the Playwright server automation to submit patient notes automatically.
+            </p>
+          </div>
+
+          <!-- Successful Submission State -->
+          <div *ngIf="showSuccess">
+            <div id="successAlert" class="alert alert-success d-flex align-items-center mb-4" role="alert">
+              <i class="bi bi-check-circle-fill fs-4 me-3"></i>
+              <div>
+                <strong class="d-block">Submission Successful!</strong>
+                <span class="small">The record has been structured and entered.</span>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <span class="text-muted small text-uppercase fw-bold">Patient Checked In</span>
+              <h5 class="text-primary mb-1">{{ submittedData?.patientName }}</h5>
+              <p class="text-muted small mb-0">
+                DOB: {{ submittedData?.dob }} | Gender: {{ submittedData?.gender }}
+              </p>
+            </div>
+
+            <div class="mb-4">
+              <span class="text-muted small text-uppercase fw-bold d-block mb-1">Vitals Checklist</span>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="badge bg-secondary badge-vitals">BP: {{ submittedData?.bpSystolic }}/{{ submittedData?.bpDiastolic }}</span>
+                <span class="badge bg-secondary badge-vitals">HR: {{ submittedData?.heartRate }} bpm</span>
+                <span class="badge bg-secondary badge-vitals">Temp: {{ submittedData?.temperature }} °F</span>
+                <span class="badge bg-secondary badge-vitals">SpO2: {{ submittedData?.spo2 }}%</span>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <span class="text-muted small text-uppercase fw-bold d-block mb-2">Rendered JSON payload</span>
+              <div class="bg-dark text-light p-3 rounded-3" style="max-height: 250px; overflow-y: auto;">
+                <pre class="mb-0 text-info" id="submittedJson" style="font-size: 0.825rem; font-family: SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;">{{ submittedData | json }}</pre>
+              </div>
+              <p class="text-muted small mt-2 mb-0">
+                <i class="bi bi-shield-check text-success me-1"></i>Playwright verification node can parse this directly from the page DOM to validate completion.
+              </p>
+            </div>
+            
+            <button type="button" class="btn btn-outline-primary w-100 mt-4" (click)="resetForm()">
+              <i class="bi bi-plus-lg me-2"></i>Enter Another Record
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
